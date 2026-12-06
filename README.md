@@ -22,9 +22,4 @@
 
 <a href="https://fulscreenmario.github.io/"><img src="assets/arcade/arcade-banner.svg" width="480" alt="Chapter III — THE ARCADE — ゲームセンター. SUPER MARIO BROS. Because growing up doesn't mean growing out of the classics. CLICK TO PLAY."></a>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/closing/ending-dark.svg">
-  <img src="assets/closing/ending-light.svg" width="280" alt="つづく">
-</picture>
-
 </div>

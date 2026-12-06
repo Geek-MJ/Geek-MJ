@@ -11,8 +11,8 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/engineer/manga-compact-dark.svg">
-  <img src="assets/engineer/manga-compact-light.svg" width="720" alt="Chapter I — THE ENGINEER — エンジニア. A taste for the finer details, a mind that never stops questioning, and an ambition that rarely takes a day off. I value loyalty.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engineer/manga-dark.svg">
+  <img src="assets/engineer/manga-light.svg" width="720" alt="Chapter I — THE ENGINEER — エンジニア. A taste for the finer details, a mind that never stops questioning, and an ambition that rarely takes a day off. I value loyalty.">
 </picture>
 
 <picture>
@@ -21,21 +21,5 @@
 </picture>
 
 <a href="https://fulscreenmario.github.io/"><img src="assets/arcade/arcade-compact.svg" width="720" alt="Chapter III — THE ARCADE — ゲームセンター. SUPER MARIO BROS. Because growing up doesn't mean growing out of the classics. CLICK TO PLAY."></a>
-
-<details><summary>Full-size artwork</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/engineer/manga-dark.svg">
-  <img src="assets/engineer/manga-light.svg" width="720" alt="Chapter I — THE ENGINEER — エンジニア. A taste for the finer details, a mind that never stops questioning, and an ambition that rarely takes a day off. I value loyalty.">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/playbook/inventory-dark.svg">
-  <img src="assets/playbook/inventory-light.svg" width="720" alt="Chapter II — THE PLAYBOOK — プレイブック. [ PRIMARY ] Python, Java, JavaScript, SQL. [ SPECIAL ] Machine Learning, Deep Learning, Data Engineering, AI Workflows. [ EQUIPMENT ] React, Spring Boot, PostgreSQL, Node.js. [ POWER-UPS ] Docker, GitHub Actions, MongoDB Atlas, Cloud Deployment.">
-</picture>
-
-<a href="https://fulscreenmario.github.io/"><img src="assets/arcade/arcade-banner.svg" width="720" alt="Play Super Mario Bros."></a>
-
-</details>
 
 </div>

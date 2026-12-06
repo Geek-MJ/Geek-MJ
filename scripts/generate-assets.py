@@ -1626,16 +1626,12 @@ def build_readme() -> str:
         '<div align="center">',
         picture("assets/hero/banner", "MAHIJ GOSAI // マヒジ・ゴーサイ. The story is still being written."),
         picture("assets/typography/quotes", f"Rotating quotes: {quotes}"),
-        picture("assets/engineer/manga-compact", f"Chapter I — THE ENGINEER — エンジニア. {INTRO}"),
+        picture("assets/engineer/manga", f"Chapter I — THE ENGINEER — エンジニア. {INTRO}"),
         picture("assets/playbook/inventory-compact",
                 f"Chapter II — THE PLAYBOOK — プレイブック. THE PLAYBOOK. PLAYER 01 — MAHIJ GOSAI. {inventory}"),
         f'<a href="{GAME_URL}"><img src="assets/arcade/arcade-compact.svg" width="720" '
         f'alt="Chapter III — THE ARCADE — ゲームセンター. SUPER MARIO BROS. Because growing up doesn\'t mean '
         f'growing out of the classics. CLICK TO PLAY."></a>',
-        ('<details><summary>Full-size artwork</summary>\n\n'
-         + picture("assets/engineer/manga", f"Chapter I — THE ENGINEER — エンジニア. {INTRO}") + "\n\n"
-         + picture("assets/playbook/inventory", f"Chapter II — THE PLAYBOOK — プレイブック. {inventory}") + "\n\n"
-         + f'<a href="{GAME_URL}"><img src="assets/arcade/arcade-banner.svg" width="720" alt="Play Super Mario Bros."></a>\n\n</details>'),
         "</div>",
     ]
     return "\n\n".join(blocks) + "\n"

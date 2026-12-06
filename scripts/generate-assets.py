@@ -801,6 +801,11 @@ def build_hero(t: dict) -> Doc:
                   ktf(0, t_e + 0.5, t_e + 1.3, T - 0.9, T - 0.3, T), T)
     d.add(f'<g class="anim">{reveal}{tag}</g><g class="still">{tag}</g>')
     d.css.append(reduced_motion_css())
+    original = d.body[1:]
+    d.h = 454
+    d.body = []
+    page_frame(d, t, d.h)
+    d.add('<g transform="translate(82 -10) scale(0.836)">' + "".join(original) + "</g>")
     return d
 
 # ---------------------------------------------------------------------------
@@ -828,7 +833,7 @@ def wrap_chars(s: str, maxc: int) -> list[str]:
 
 def build_quotes(t: dict) -> Doc:
     P, I, A = t["paper"], t["ink"], t["accent"]
-    W, H = 1000, 184
+    W, H = 1000, 144
     size, fkey = 34, "mono"
     adv = font(fkey).advance("M") * size / 1000
     x0 = 104
@@ -903,7 +908,7 @@ def build_quotes(t: dict) -> Doc:
             still_caret = caret(lines, base, offs, sum(len(l) for l in lines))
 
     # Chapter-marker column: eight bricks, the active quote lit in orange.
-    sq, gap = 9, 7
+    sq, gap = 8, 5
     top = (H - (8 * sq + 7 * gap)) / 2
     d.add(f'<rect x="7.5" y="7.5" width="66" height="{H - 15}" fill="{I}"/>'
           f'<rect x="73.5" y="7.5" width="1.5" height="{H - 15}" fill="{I}"/>')

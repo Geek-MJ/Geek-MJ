@@ -1,0 +1,7 @@
+# Local tooling and previews (never published)
+.cache/
+.preview/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1632,7 +1632,7 @@ def build_readme() -> str:
         picture("assets/engineer/manga", f"Chapter I — THE ENGINEER — エンジニア. {INTRO}"),
         picture("assets/playbook/inventory-compact",
                 f"Chapter II — THE PLAYBOOK — プレイブック. THE PLAYBOOK. PLAYER 01 — MAHIJ GOSAI. {inventory}"),
-        f'<a href="{GAME_URL}"><img src="assets/arcade/arcade-compact.svg" width="720" '
+        f'<a href="{GAME_URL}"><img src="assets/arcade/arcade-play.svg" width="720" '
         f'alt="Chapter III — THE ARCADE — ゲームセンター. SUPER MARIO BROS. Because growing up doesn\'t mean '
         f'growing out of the classics. CLICK TO PLAY."></a>',
         "</div>",
@@ -1683,7 +1683,7 @@ def main() -> None:
         write(ASSETS / "engineer" / f"manga-compact-{name}.svg", build_engineer_compact(t))
         write(ASSETS / "playbook" / f"inventory-compact-{name}.svg", build_playbook_compact(t))
     write(ASSETS / "arcade" / "arcade-banner.svg", build_arcade())
-    write(ASSETS / "arcade" / "arcade-compact.svg", build_arcade_compact())
+    write(ASSETS / "arcade" / "arcade-play.svg", build_arcade_compact())
     (ROOT / "README.md").write_text(build_readme(), encoding="utf-8")
     print("  README.md")
     if "--check" in sys.argv:

@@ -20,6 +20,6 @@
   <img src="assets/playbook/inventory-compact-light.svg" width="720" alt="Chapter II — THE PLAYBOOK — プレイブック. THE PLAYBOOK. PLAYER 01 — MAHIJ GOSAI. [ PRIMARY ] Python, Java, JavaScript, SQL. [ SPECIAL ] Machine Learning, Deep Learning, Data Engineering, AI Workflows. [ EQUIPMENT ] React, Spring Boot, PostgreSQL, Node.js. [ POWER-UPS ] Docker, GitHub Actions, MongoDB Atlas, Cloud Deployment.">
 </picture>
 
-<a href="https://fulscreenmario.github.io/"><img src="assets/arcade/arcade-compact.svg" width="720" alt="Chapter III — THE ARCADE — ゲームセンター. SUPER MARIO BROS. Because growing up doesn't mean growing out of the classics. CLICK TO PLAY."></a>
+<a href="https://fulscreenmario.github.io/"><img src="assets/arcade/arcade-play.svg" width="720" alt="Chapter III — THE ARCADE — ゲームセンター. SUPER MARIO BROS. Because growing up doesn't mean growing out of the classics. CLICK TO PLAY."></a>
 
 </div>

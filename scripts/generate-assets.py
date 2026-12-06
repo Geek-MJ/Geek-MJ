@@ -1495,6 +1495,82 @@ def build_arcade() -> Doc:
     return d
 
 
+
+# Compact profile variants. Keep the full-size artwork as a separate archive.
+def build_engineer_compact(t: dict) -> Doc:
+    d = build_engineer(t)
+    old = d.body[:]
+    gaze = next(x for x in old if 'clip-path="url(#pa)"' in x)
+    king = next(x for x in old if 'clip-path="url(#pc)"' in x)
+    P, I, A = t["paper"], t["ink"], t["accent"]
+    d.h = 362
+    d.body = []
+    page_frame(d, t, d.h)
+    chapter_header(d, t, "I", "THE ENGINEER", "エンジニア")
+    d.add(f'<rect x="40" y="156" width="920" height="180" fill="{P}" stroke="{I}" stroke-width="2"/>')
+    body = INTRO.rsplit(" I value loyalty.", 1)[0]
+    lines = wrap_width(d, "serif", body, 37, 590)
+    assert len(lines) <= 3
+    for i, line in enumerate(lines):
+        d.add(d.text("serif", line, 62, 195 + i * 40, 37, I))
+    last_y = 195 + len(lines) * 40
+    d.add(d.text("serif-i", "I value loyalty.", 62, last_y, 37, I))
+    d.add(f'<rect x="62" y="{last_y+8}" width="{n(d.measure("serif-i","I value loyalty.",37))}" height="2.5" fill="{A}"/>')
+    # Both original manga panels remain visible, scaled uniformly in the right column.
+    d.add(f'<g transform="translate(668 165) scale(.307) translate(-40 -160)">{gaze}</g>')
+    d.add(f'<rect x="668" y="165" width="282.44" height="58.33" fill="none" stroke="{I}" stroke-width="1.5"/>')
+    d.add(f'<g transform="translate(754 229) scale(.35) translate(-640 -366)">{king}</g>')
+    d.add(f'<rect x="753" y="229" width="112" height="94.5" fill="none" stroke="{I}" stroke-width="1.5"/>')
+    return d
+
+
+def build_playbook_compact(t: dict) -> Doc:
+    P, I, A = t["paper"], t["ink"], t["accent"]
+    d = Doc(1000, 420, "Chapter II — THE PLAYBOOK — プレイブック",
+            "PLAYER 01 — MAHIJ GOSAI. " + " ".join(f"[ {c} ] {', '.join(items)}." for c, items in INVENTORY))
+    page_frame(d, t, d.h)
+    chapter_header(d, t, "II", "THE PLAYBOOK", "プレイブック")
+    icons = icon_grids()
+    pal = {"#": I, "o": A, "+": (I, 0.4)}
+    d.add(d.text("pixel", "PLAYER 01", 42, 166, 15, A))
+    d.add(d.text("pixel", "MAHIJ GOSAI", 958, 166, 15, I, anchor="end"))
+    for idx, (cat, items) in enumerate(INVENTORY):
+        x, y = 40 + (idx % 2)*468, 180 + (idx // 2)*112
+        w, h = 452, 104
+        d.add(f'<path fill="{P}" d="{pixel_block(x,y,w,h,3)}"/>')
+        d.add(f'<path fill="{I}" d="{pixel_frame(x,y,w,h,3)}M{x+3} {y+3}h{w-6}v29h-{w-6}z"/>')
+        d.add(d.text("pixel", f"[ {cat} ]", x+14, y+23, 15, P))
+        for j, item in enumerate(items):
+            ix, iy = x+12+(j%2)*220, y+39+(j//2)*30
+            d.add(f'<g shape-rendering="crispEdges">{pixels(icons[item],ix,iy,1.05,pal)}</g>')
+            sz = 32
+            while d.measure("term",item,sz) > 189:
+                sz -= 1
+            assert sz >= 26, item
+            d.add(d.text("term",item,ix+23,iy+20,sz,I))
+    return d
+
+
+def build_arcade_compact() -> Doc:
+    d = build_arcade()
+    scene = next(x for x in d.body if 'clip-path="url(#screen)"' in x)
+    d.h = 274
+    d.body = []
+    t = {"paper":INK, "ink":CREAM, "accent":ORANGE}
+    page_frame(d,t,d.h,fill=INK,stroke=INK)
+    d.add(f'<rect x="16" y="16" width="968" height="242" fill="none" stroke="{ORANGE}" stroke-width="1.5"/>')
+    d.add(f'<rect x="40" y="37" width="11" height="11" fill="{ORANGE}"/>')
+    d.add(d.text("mono-b","CHAPTER III",63,48,16.5,CREAM,track=.24))
+    d.add(d.text("serif","THE ARCADE",38,108,66,CREAM))
+    d.add(d.text("pixel","SUPER MARIO BROS.",42,151,23,ORANGE))
+    d.add(d.text("term","Because growing up doesn't mean",42,183,28,CREAM))
+    d.add(d.text("term","growing out of the classics.",42,207,28,CREAM))
+    d.add(d.text("pixel","CLICK TO PLAY",42,244,20,CREAM))
+    d.add(f'<g transform="translate(572 26) scale(.412) translate(-40 -160)">{scene}</g>')
+    d.add(f'<rect x="571" y="25" width="380.2" height="224.5" fill="none" stroke="{CREAM}" stroke-width="2"/>')
+    return d
+
+
 # ---------------------------------------------------------------------------
 # Closing
 # ---------------------------------------------------------------------------
@@ -1535,7 +1611,7 @@ def build_closing(t: dict) -> Doc:
 
 def picture(base: str, alt: str) -> str:
     return (f'<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="{base}-dark.svg">\n'
-            f'  <img src="{base}-light.svg" width="100%" alt="{esc(alt)}">\n</picture>')
+            f'  <img src="{base}-light.svg" width="720" alt="{esc(alt)}">\n</picture>')
 
 
 def build_readme() -> str:
@@ -1545,14 +1621,16 @@ def build_readme() -> str:
         '<div align="center">',
         picture("assets/hero/banner", "MAHIJ GOSAI // マヒジ・ゴーサイ. The story is still being written."),
         picture("assets/typography/quotes", f"Rotating quotes: {quotes}"),
-        f'<p><a href="{LINKEDIN_URL}">LinkedIn</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="mailto:{EMAIL}">Email</a></p>',
-        picture("assets/engineer/manga", f"Chapter I — THE ENGINEER — エンジニア. {INTRO}"),
-        picture("assets/playbook/inventory",
+        picture("assets/engineer/manga-compact", f"Chapter I — THE ENGINEER — エンジニア. {INTRO}"),
+        picture("assets/playbook/inventory-compact",
                 f"Chapter II — THE PLAYBOOK — プレイブック. THE PLAYBOOK. PLAYER 01 — MAHIJ GOSAI. {inventory}"),
-        f'<a href="{GAME_URL}"><img src="assets/arcade/arcade-banner.svg" width="100%" '
+        f'<a href="{GAME_URL}"><img src="assets/arcade/arcade-compact.svg" width="720" '
         f'alt="Chapter III — THE ARCADE — ゲームセンター. SUPER MARIO BROS. Because growing up doesn\'t mean '
         f'growing out of the classics. CLICK TO PLAY."></a>',
-        picture("assets/closing/ending", "つづく"),
+        ('<details><summary>Full-size artwork</summary>\n\n'
+         + picture("assets/engineer/manga", f"Chapter I — THE ENGINEER — エンジニア. {INTRO}") + "\n\n"
+         + picture("assets/playbook/inventory", f"Chapter II — THE PLAYBOOK — プレイブック. {inventory}") + "\n\n"
+         + f'<a href="{GAME_URL}"><img src="assets/arcade/arcade-banner.svg" width="720" alt="Play Super Mario Bros."></a>\n\n</details>'),
         "</div>",
     ]
     return "\n\n".join(blocks) + "\n"
@@ -1598,7 +1676,10 @@ def main() -> None:
         write(ASSETS / "engineer" / f"manga-{name}.svg", build_engineer(t))
         write(ASSETS / "playbook" / f"inventory-{name}.svg", build_playbook(t))
         write(ASSETS / "closing" / f"ending-{name}.svg", build_closing(t))
+        write(ASSETS / "engineer" / f"manga-compact-{name}.svg", build_engineer_compact(t))
+        write(ASSETS / "playbook" / f"inventory-compact-{name}.svg", build_playbook_compact(t))
     write(ASSETS / "arcade" / "arcade-banner.svg", build_arcade())
+    write(ASSETS / "arcade" / "arcade-compact.svg", build_arcade_compact())
     (ROOT / "README.md").write_text(build_readme(), encoding="utf-8")
     print("  README.md")
     if "--check" in sys.argv:

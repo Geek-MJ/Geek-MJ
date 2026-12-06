@@ -1378,7 +1378,7 @@ def blob(w: int, h: int, circles, flat: tuple[int, int, int, int] | None, fill: 
     return [row.replace(fill, shade) if i >= h * shade_from else row for i, row in enumerate(rows)]
 
 
-def build_arcade() -> Doc:
+def build_arcade(button_only: bool = False) -> Doc:
     W, H = 1000, 740
     d = Doc(W, H, "Chapter III — THE ARCADE — ゲームセンター",
             "SUPER MARIO BROS. Because growing up doesn't mean growing out of the classics. "
@@ -1477,7 +1477,7 @@ def build_arcade() -> Doc:
         f'M{n(start + 10)} {n(by + 24)}h5v12h-5zM{n(start + 15)} {n(by + 27)}h5v6h-5z"/>',
         d.text("pixel", cta, start + tri_w + 20, by + bh / 2 + cs / 2, cs, CREAM),
     ]
-    d.add(f'<g clip-path="url(#screen)">{"".join(scene)}{"".join(plate)}'
+    d.add(f'<g clip-path="url(#screen)">{"".join(scene)}{"".join(plate if not button_only else [])}'
           f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="url(#scan)"/></g>')
     d.add(f'<path fill="{CREAM}" shape-rendering="crispEdges" d="{pixel_frame(sx - 6, sy - 6, sw + 12, sh + 12, 4)}"/>')
 
@@ -1557,7 +1557,7 @@ def build_playbook_compact(t: dict) -> Doc:
 
 
 def build_arcade_compact() -> Doc:
-    d = build_arcade()
+    d = build_arcade(button_only=True)
     scene = next(x for x in d.body if 'clip-path="url(#screen)"' in x)
     d.h = 274
     d.body = []
@@ -1570,8 +1570,11 @@ def build_arcade_compact() -> Doc:
     d.add(d.text("pixel","SUPER MARIO BROS.",42,151,23,ORANGE))
     d.add(d.text("term","Because growing up doesn't mean",42,183,28,CREAM))
     d.add(d.text("term","growing out of the classics.",42,207,28,CREAM))
-    d.add(d.text("pixel","CLICK TO PLAY",42,244,20,CREAM))
     d.add(f'<g transform="translate(572 26) scale(.412) translate(-40 -160)">{scene}</g>')
+    # Single start button over the preview; title and description stay on the left.
+    d.add(f'<path fill="{INK}" d="{pixel_block(645,112,236,48,3)}"/>')
+    d.add(f'<path fill="{ORANGE}" d="{pixel_frame(645,112,236,48,3)}"/>')
+    d.add(d.text("pixel", "CLICK TO PLAY", 763, 141, 15, CREAM, anchor="middle"))
     d.add(f'<rect x="571" y="25" width="380.2" height="224.5" fill="none" stroke="{CREAM}" stroke-width="2"/>')
     return d
 
